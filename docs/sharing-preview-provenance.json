@@ -1,0 +1,22 @@
+{
+  "asset": "assets/HermanScience-Prompt-Challenge-v1.png",
+  "editableSource": "docs/HermanScience-Prompt-Challenge-v1.svg",
+  "approval": "User-approved PNG and SVG supplied in the November 14, 2026 sharing-preview handoff. Copy and artwork retained unchanged.",
+  "originalFilename": "HermanScience-Prompt-Challenge-v1.png",
+  "width": 1200,
+  "height": 627,
+  "bytes": 62950,
+  "pngSha256": "7fabb83fed0b40bd9fafa07ebe72ec9ae82f4636776b9e61fd5b037ff8360f7e",
+  "sourceNotes": "The supplied SVG contains vector shapes and a system-font stack, with no external image references or separate license notice. No new artwork or licensing claims were added.",
+  "approvedTitle": "Prompt Challenge: How Strong Is Your AI Prompt?",
+  "approvedDescription": "Score your original AI prompt and get feedback on role, task, context, and output clarity with the HermanScience Prompt Challenge.",
+  "canonicalUrl": "https://hermancoach.hermanscience.com/",
+  "plannedPublicImageUrl": "https://hermancoach.hermanscience.com/assets/HermanScience-Prompt-Challenge-v1.png",
+  "verificationScope": "Local raw HTML and unauthenticated static HTTP checks. Not evidence of production deployment or LinkedIn cache refresh.",
+  "publicationChecklist": [
+    "Obtain explicit production approval before pushing or deploying.",
+    "After deployment, verify the canonical public HTML contains the approved Open Graph and Twitter metadata.",
+    "Verify the absolute public image URL returns HTTP 200, image/png, and the approved bytes without authentication.",
+    "Refresh https://hermancoach.hermanscience.com/ using LinkedIn Post Inspector and verify the resulting preview."
+  ]
+}

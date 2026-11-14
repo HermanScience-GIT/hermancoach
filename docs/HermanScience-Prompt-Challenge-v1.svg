@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="627" viewBox="0 0 1200 627">
+<title>Prompting is personal.</title>
+<desc>HermanScience sharing card. Role • Task • Context • Output. Navy background, cyan accents, and an abstract conversation motif.</desc>
+<defs>
+ <linearGradient id="background" x2="1" y2="0.3"><stop stop-color="#102a3c"/><stop offset="1" stop-color="#071a2a"/></linearGradient>
+ <linearGradient id="accent" x2="1" y2="1"><stop stop-color="#37b5d8"/><stop offset="1" stop-color="#167caa"/></linearGradient>
+</defs>
+<rect width="1200" height="627" fill="url(#background)"/>
+<g fill="none" stroke="#6191a8" stroke-width="1" opacity=".1">
+ <path d="M760 0v627M824 0v627M888 0v627M952 0v627M1016 0v627M1080 0v627M1144 0v627M760 95h440M760 159h440M760 223h440M760 287h440M760 351h440M760 415h440M760 479h440M760 543h440"/>
+</g>
+<!-- Two abstract conversation surfaces; no fabricated product data. -->
+<g fill="none" stroke-linejoin="round">
+ <path d="M831 210h177a8 8 0 0 1 8 8v116a8 8 0 0 1-8 8h-136l-41 30v-30h-8a8 8 0 0 1-8-8V218a8 8 0 0 1 8-8z" stroke="#6098b0" stroke-width="2" opacity=".65"/>
+ <path d="M871 250h173a8 8 0 0 1 8 8v116a8 8 0 0 1-8 8h-132l-41 30v-30h-8a8 8 0 0 1-8-8V258a8 8 0 0 1 8-8z" fill="url(#accent)" stroke="#64bfd9" stroke-width="1"/>
+ <path d="M883 281h136M883 303h91M883 325h119M883 347h66" stroke="#d0eff7" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+</g>
+<g font-family="Avenir Next, Avenir, Helvetica, Arial, sans-serif">
+ <text x="120" y="126" font-size="28" font-weight="600" letter-spacing=".3"><tspan fill="#58c0df">Herman</tspan><tspan fill="#c2d0d8">Science</tspan></text>
+ <text x="116" y="272" font-size="88" font-weight="600" letter-spacing="-2.7" fill="#f4f7f9">Prompting is</text>
+ <text x="116" y="368" font-size="88" font-weight="600" letter-spacing="-2.7" fill="#f4f7f9">personal.</text>
+ <text x="120" y="442" font-size="33" font-weight="400" fill="#c1d2dd">Role • Task • Context • Output</text>
+</g>
+<path d="M120 498h64" stroke="#35b2d3" stroke-width="4"/>
+</svg>
