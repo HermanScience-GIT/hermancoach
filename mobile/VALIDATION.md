@@ -57,3 +57,11 @@ The earlier prototype-only scope above is historical. This branch now contains t
 - Isolated Railway test project: herman-coach-iphone-staging, environment staging, separate PostgreSQL volume. It reuses only the existing Resend configuration and has a new session secret; no production records or admin credentials were copied.
 
 Cloud email delivery and physical-device results are recorded separately after their checks complete.
+
+## Staging deployment and device installation
+
+- Branch commit 6169e36 deployed successfully to `https://hermancoach-staging-staging.up.railway.app/coach`. All five migrations applied to the new staging PostgreSQL database. `/health/db` returned HTTP 200 with database reachable.
+- A live registration request sent a real Resend message to the owner’s email. Outlook independently confirmed delivery of “Your Herman Coach verification code” on December 9 at 15:59:33 UTC. The connector withholds OTP values, so interactive verification awaits the owner’s code.
+- Device build baseline failed because a certificate SHA was supplied together with automatic signing. Single variable changed: CODE_SIGN_IDENTITY=Apple Development. Expected: Xcode resolves the existing team certificate. Result: Staging device build passed.
+- Installed and independently queried Herman Coach Test 0.2.0 build 2 on Nessus. CQI Now Staging 0.1.0 build 9 and JobFinder 0.1.0 build 1 remain installed. Launch was denied specifically because the phone was locked; physical acceptance remains pending.
+- The installed build uses only the staging HTTPS origin and includes the approved app icon. The original preview data is separate from connected sessions; no prototype sign-in is treated as a verified account.
