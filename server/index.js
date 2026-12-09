@@ -19,7 +19,8 @@ import {
   verifyPasswordHash,
 } from "./adminAuth.js";
 import { prisma } from "./db.js";
-import { sendAdminCodeEmail, sendCoachLinkEmail } from "./email.js";
+import { sendAdminCodeEmail, sendCoachLinkEmail, sendCustomerCodeEmail } from "./email.js";
+import { createCustomerRouter, customerIdentity, recordLegacyScore } from "./customer.js";
 import { coachingSuggestionFor, scoreNarrative, scorePrompt } from "./scoring.js";
 import {
   clientIp,
@@ -52,6 +53,16 @@ app.disable("x-powered-by");
 app.use(express.json({ limit: "64kb" }));
 app.use(express.urlencoded({ extended: false }));
 
+// This is explicitly enabled only after its migration and email configuration
+// have been installed in the selected environment.
+const accountsEnabled = process.env.CUSTOMER_ACCOUNTS_ENABLED === "true";
+if (accountsEnabled) {
+  app.use("/api/account", createCustomerRouter({
+    db: prisma, sendCode: sendCustomerCodeEmail, secret: process.env.SESSION_SECRET,
+    publicBaseUrl, secureCookies: publicBaseUrl.startsWith("https://"),
+  }));
+}
+
 app.get("/health", (_request, response) => {
   response.json({
     ok: true,
@@ -79,6 +90,13 @@ app.get("/health/db", async (_request, response) => {
 app.get("/api/public-config", (_request, response) => {
   response.json({
     cqiLink,
+    accountApiVersion: accountsEnabled ? "1" : null,
+    environment: process.env.APP_ENV || (process.env.NODE_ENV === "production" ? "production" : "local"),
+    announcement: {
+      title: process.env.COACH_UPDATE_TITLE || "A little practice. A clearer prompt.",
+      body: process.env.COACH_UPDATE_BODY || "Explore practical ways to put HermanScience tools to work.",
+      url: /^https:\/\//.test(process.env.COACH_UPDATE_URL || "") ? process.env.COACH_UPDATE_URL : "https://hermanscience.com",
+    },
   });
 });
 
@@ -182,6 +200,7 @@ app.post("/api/entries", async (request, response) => {
       const existingContact = await tx.contact.findUnique({
         where: { email },
         include: {
+          promptSubmissions: { take: 1 },
           accessTokens: {
             where: { revokedAt: null },
             orderBy: { createdAt: "asc" },
@@ -191,6 +210,20 @@ app.post("/api/entries", async (request, response) => {
       });
 
       if (existingContact) {
+        const ownsAccount = accountsEnabled && (await customerIdentity(tx, request))?.contactId === existingContact.id;
+        const alreadyEntered = existingContact.promptSubmissions.length > 0;
+        if (accountsEnabled && !alreadyEntered && !ownsAccount) {
+          return { alreadyEntered: false, coachUrl: null, email,
+            message: "You have a coaching account. Sign in to your account before submitting your first contest entry.", signInUrl: "/coach" };
+        }
+        if (accountsEnabled && !alreadyEntered) {
+          await tx.promptSubmission.create({ data: {
+            contactId: existingContact.id, promptText, promptHash: hashPrompt(promptText),
+            overallScore: score.overallScore, whoScore: score.whoScore, taskScore: score.taskScore,
+            contextScore: score.contextScore, outputScore: score.outputScore,
+            feedbackSummary: score.feedbackSummary, ipHash, userAgent,
+          } });
+        }
         let accessToken = existingContact.accessTokens[0];
         let coachUrl = null;
         let confirmationUrl = null;
@@ -212,12 +245,11 @@ app.post("/api/entries", async (request, response) => {
             coachUrl = `${publicBaseUrl}/u/${existingRawToken}`;
           }
         }
-        await resetCoachSessionForDuplicateEntry(tx, {
-          contactId: existingContact.id,
-          accessTokenId: accessToken.id,
-          promptText,
-          score,
-        });
+        if (!accountsEnabled) {
+          await resetCoachSessionForDuplicateEntry(tx, {
+            contactId: existingContact.id, accessTokenId: accessToken.id, promptText, score,
+          });
+        }
         if (!existingContact.emailConfirmedAt) {
           const confirmationToken = randomToken("hce");
           await tx.contact.update({
@@ -231,14 +263,15 @@ app.post("/api/entries", async (request, response) => {
         }
 
         return {
-          alreadyEntered: true,
+          alreadyEntered,
           contactId: existingContact.id,
           email,
           firstName: existingContact.firstName,
-          coachUrl,
+          coachUrl: accountsEnabled ? (ownsAccount ? `${publicBaseUrl}/coach` : null) : coachUrl,
+          emailCoachUrl: coachUrl,
           confirmationUrl,
           needsEmailResend: true,
-          message: "You already submitted a contest entry. We resent your personal coach link.",
+          message: alreadyEntered ? "Your contest entry is already recorded. Check your email for your personal coach link." : "Your first contest entry is recorded. Your coaching history is unchanged.",
         };
       }
 
@@ -302,7 +335,7 @@ app.post("/api/entries", async (request, response) => {
       };
     });
 
-    if (result.alreadyEntered && !result.coachUrl) {
+    if (result.alreadyEntered && !result.coachUrl && !accountsEnabled) {
       response.json({
         alreadyEntered: true,
         coachUrl: null,
@@ -311,12 +344,12 @@ app.post("/api/entries", async (request, response) => {
       return;
     }
 
-    if (result.coachUrl) {
+    if (result.emailCoachUrl || result.coachUrl) {
       try {
         await sendCoachLinkEmail({
           to: result.email,
           firstName: result.firstName,
-          coachUrl: result.coachUrl,
+          coachUrl: result.emailCoachUrl || result.coachUrl,
           confirmationUrl: result.confirmationUrl,
         });
       } catch (error) {
@@ -324,7 +357,8 @@ app.post("/api/entries", async (request, response) => {
       }
     }
 
-    response.json(result);
+    const { emailCoachUrl: _emailOnly, ...publicResult } = result;
+    response.json(publicResult);
   } catch (error) {
     console.error("Entry creation failed", error);
     response.status(500).json({ error: "Unable to create entry right now." });
@@ -876,6 +910,8 @@ app.post("/api/coach/rescore", async (request, response) => {
     },
   });
 
+  if (accountsEnabled) await recordLegacyScore(prisma, accessToken.contactId, currentPrompt, score);
+
   response.json({
     coachSession,
     score,
@@ -884,8 +920,16 @@ app.post("/api/coach/rescore", async (request, response) => {
 
 app.use("/assets", express.static(path.join(rootDir, "assets"), { index: false }));
 
-app.get(["/app.js", "/styles.css", "/admin.js", "/admin.css"], (request, response) => {
+app.get(["/app.js", "/styles.css", "/admin.js", "/admin.css", "/coach-client.js", "/coach.css"], (request, response) => {
   response.sendFile(path.join(rootDir, request.path));
+});
+
+app.get("/coach", (_request, response) => {
+  response.sendFile(path.join(rootDir, "coach.html"));
+});
+
+app.get("/coach/privacy", (_request, response) => {
+  response.sendFile(path.join(rootDir, "coach-privacy.html"));
 });
 
 app.get("/admin", (_request, response) => {

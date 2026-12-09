@@ -30,12 +30,84 @@ model Contact {
   createdAt                  DateTime           @default(now()) @map("created_at")
   updatedAt                  DateTime           @updatedAt @map("updated_at")
   unsubscribedAt             DateTime?          @map("unsubscribed_at")
+  productUpdates             Boolean            @default(false) @map("product_updates")
+  productUpdatesChangedAt    DateTime?          @map("product_updates_changed_at")
+  customerSessions           CustomerSession[]
+  coachWorkspace             CoachWorkspace?
+  promptRevisions            PromptRevision[]
   accessTokens               AccessToken[]
   coachSessions              CoachSession[]
   contestWinners             ContestWinner[]
   promptSubmissions          PromptSubmission[]
 
   @@map("contacts")
+}
+
+model CustomerChallenge {
+  id             String    @id @default(cuid())
+  email          String
+  firstName      String?   @map("first_name")
+  productUpdates Boolean?  @map("product_updates")
+  codeHash       String    @map("code_hash")
+  attempts       Int       @default(0)
+  expiresAt      DateTime  @map("expires_at")
+  consumedAt     DateTime? @map("consumed_at")
+  deliveredAt    DateTime? @map("delivered_at")
+  createdAt      DateTime  @default(now()) @map("created_at")
+
+  @@index([email, createdAt])
+  @@map("customer_challenges")
+}
+
+model CustomerSession {
+  id        String   @id @default(cuid())
+  contactId String   @map("contact_id")
+  sourceAccessTokenId String? @map("source_access_token_id")
+  sourceAccessToken AccessToken? @relation(fields: [sourceAccessTokenId], references: [id], onDelete: Cascade)
+  tokenHash String   @unique @map("token_hash")
+  createdAt DateTime @default(now()) @map("created_at")
+  expiresAt DateTime @map("expires_at")
+  contact   Contact  @relation(fields: [contactId], references: [id], onDelete: Cascade)
+
+  @@index([contactId])
+  @@index([expiresAt])
+  @@map("customer_sessions")
+}
+
+model CoachWorkspace {
+  contactId    String   @id @map("contact_id")
+  draftText    String   @default("") @map("draft_text")
+  guide        Json
+  version      Int      @default(0)
+  score        Json?
+  scoredPrompt String?  @map("scored_prompt")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+  contact      Contact  @relation(fields: [contactId], references: [id], onDelete: Cascade)
+
+  @@map("coach_workspaces")
+}
+
+model PromptRevision {
+  id        String   @id @default(cuid())
+  contactId String   @map("contact_id")
+  requestId String   @map("request_id")
+  text      String
+  score     Json
+  createdAt DateTime @default(now()) @map("created_at")
+  contact   Contact  @relation(fields: [contactId], references: [id], onDelete: Cascade)
+
+  @@unique([contactId, requestId])
+  @@index([contactId, createdAt])
+  @@map("prompt_revisions")
+}
+
+model CustomerRateLimit {
+  key       String   @id
+  count     Int      @default(1)
+  expiresAt DateTime @map("expires_at")
+
+  @@index([expiresAt])
+  @@map("customer_rate_limits")
 }
 
 model PromptSubmission {
@@ -79,6 +151,7 @@ model AccessToken {
   ipMismatchCount   Int                @default(0) @map("ip_mismatch_count")
   contact           Contact            @relation(fields: [contactId], references: [id], onDelete: Cascade)
   coachSessions     CoachSession[]
+  customerSessions CustomerSession[]
   tokenAccessEvents TokenAccessEvent[]
 
   @@index([contactId])

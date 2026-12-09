@@ -311,6 +311,13 @@ async function loadPublicConfig() {
     if (payload.cqiLink) {
       cqiLink.href = payload.cqiLink;
     }
+    if (payload.accountApiVersion === "1") {
+      document.querySelector("#account-sign-in")?.classList.remove("hidden");
+      const token = tokenFromPath();
+      if (token && token !== demoToken) {
+        window.location.replace(`/coach#access=${encodeURIComponent(token)}`);
+      }
+    }
   } catch {
     cqiLink.href = "https://hermancqinow.com/?utm_source=landing_page&utm_medium=web&utm_campaign=herman_coach_tool";
   }
