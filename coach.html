@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Your Herman Coach</title>
+  <link rel="icon" href="/assets/favicon.jpg" />
+  <link rel="stylesheet" href="/coach.css" />
+</head>
+<body>
+  <header class="brand-header">
+    <a href="/coach" aria-label="Herman Coach home"><img src="/assets/logo.png" alt="HermanScience" /></a>
+    <span id="environment" class="pill"></span>
+    <nav id="navigation" hidden aria-label="Coaching navigation">
+      <button data-page="home">Home</button><button data-page="coach">Coach</button>
+      <button data-page="history">My prompts</button><button data-page="account">Account</button>
+    </nav>
+  </header>
+  <main>
+    <div id="loading" role="status">Opening your coach…</div>
+    <section id="home" hidden>
+      <p class="eyebrow" id="greeting">Your personal prompt coach</p>
+      <h1>A little practice.<br />A better prompt.</h1>
+      <p class="subheading">Build confidence with AI, one prompt at a time.</p>
+      <article class="update-card">
+        <p class="eyebrow">Latest from HermanScience</p>
+        <h2 id="update-title"></h2><p id="update-body"></p>
+        <a id="update-link" href="https://hermanscience.com" target="_blank" rel="noopener noreferrer">Explore the update ↗</a>
+      </article>
+      <div id="signed-out-actions" class="actions">
+        <button class="primary" id="create-account">Create your free account</button>
+        <button id="sign-in">I already have an account</button>
+        <button id="use-code">I have a personal coach code</button>
+      </div>
+      <div id="signed-in-actions" hidden class="actions">
+        <p id="signed-in-email"></p>
+        <button class="primary" data-page="coach">Let’s work on a prompt →</button>
+        <button data-page="guide">✧ Start with Guide Me</button>
+      </div>
+      <p><a href="/">Enter the Prompt Challenge on the website</a></p>
+    </section>
+
+    <section id="registration" class="narrow" hidden>
+      <p class="eyebrow">Herman Coach · Free account</p>
+      <h1 id="registration-title">Your progress.<br />Your possibilities.</h1>
+      <p>Save your prompts and coaching history with the same account on iPhone and the web.</p>
+      <form id="email-form">
+        <label id="name-label">First name<input id="account-name" autocomplete="given-name" maxlength="100" required /></label>
+        <label>Email address<input id="account-email" type="email" autocomplete="email" maxlength="254" required /></label>
+        <label class="check" id="updates-label"><input id="product-updates" type="checkbox" /> Email me occasional HermanScience product news and updates. Optional.</label>
+        <button class="primary" type="submit">Continue with email →</button>
+      </form>
+      <p>No password to remember. We’ll email a code that expires in 10 minutes.</p>
+      <button data-page="home">Back</button>
+    </section>
+
+    <section id="verification" class="narrow" hidden>
+      <p class="eyebrow">Verify your email</p><h1>One small step.<br />Then you’re in.</h1>
+      <p id="verification-destination"></p>
+      <form id="verification-form">
+        <label>Six-digit code<input id="verification-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required /></label>
+        <button class="primary" type="submit">Verify and continue</button>
+      </form>
+      <div class="actions"><button id="resend-code">Resend code</button><button data-page="registration">Change email</button></div>
+    </section>
+
+    <section id="legacy" class="narrow" hidden>
+      <p class="eyebrow">Your existing coach</p><h1>Pick up where<br />you left off.</h1>
+      <p>Paste the personal coach code or link from your Herman Coach email.</p>
+      <form id="legacy-form"><label>Personal coach code or link<input id="legacy-code" autocomplete="off" maxlength="500" required /></label><button class="primary">Open my coach</button></form>
+      <button data-page="home">Back</button>
+    </section>
+
+    <section id="coach" hidden>
+      <p class="eyebrow">Prompt structure coach</p><h1>A stronger prompt.<br />A clearer answer.</h1>
+      <button class="guide-callout" data-page="guide">✧ Start with Guide Me <span>An idea is all you need. →</span></button>
+      <div class="coach-layout">
+        <article class="panel">
+          <div class="panel-heading"><h2>Your working prompt</h2><button id="copy-draft" aria-label="Copy prompt">⧉ Copy</button></div>
+          <textarea id="draft" maxlength="2000" placeholder="Type or paste a prompt here. Or let Guide Me help you build one."></textarea>
+          <div class="draft-meta"><span id="save-status" role="status"></span><span id="draft-count">0/2,000</span></div>
+          <div class="actions"><button id="save-draft">Save draft</button><button class="primary" id="score-draft">Score my prompt ↗</button></div>
+          <div class="actions secondary"><button id="refresh">Refresh from account</button><button id="new-prompt">New prompt</button></div>
+          <p class="muted">Practice freely. Your original contest entry stays as submitted.</p>
+        </article>
+        <aside>
+          <article class="panel" id="score-panel"><p class="eyebrow">Your prompt score</p><h2 id="total-score">Ready for your first score</h2><div id="dimension-scores"></div><p id="score-feedback"></p></article>
+          <article class="panel"><p class="eyebrow">Coaching suggestion</p><h2 id="suggestion-title">Four things make a difference.</h2><p id="suggestion-body">Who, Task, Context, and Output give AI a clear direction.</p><p class="example" id="suggestion-example"></p></article>
+        </aside>
+      </div>
+    </section>
+
+    <section id="guide" class="narrow" hidden>
+      <div class="panel-heading"><button id="guide-return">‹ Coach</button><h2>✧ Guide Me</h2><button id="guide-reset" aria-label="Start Guide Me over">↺</button></div>
+      <div id="guide-progress" class="guide-progress"></div>
+      <div id="guide-question"><h1 id="guide-title"></h1><p id="guide-help"></p><label id="guide-answer-label">Your answer<textarea id="guide-answer"></textarea></label><article class="update-card"><div class="panel-heading"><strong>A little inspiration</strong><button id="guide-example">Use example</button></div><p id="guide-example-text"></p></article></div>
+      <article id="guide-review" class="panel" hidden><div class="panel-heading"><h2>Your new prompt</h2><button id="copy-guide" aria-label="Copy Guide Me prompt">⧉ Copy</button></div><pre id="guide-prompt"></pre></article>
+      <p id="guide-count" class="muted"></p>
+      <div class="actions"><button id="guide-previous">Previous step</button><button class="primary" id="guide-next">Continue →</button></div>
+    </section>
+
+    <section id="history" hidden><p class="eyebrow">Your coaching history</p><h1>Small changes.<br />Visible progress.</h1><p>Every scored version is saved so you can pick up where you left off.</p><button id="refresh-history">Refresh history</button><div id="history-list"></div></section>
+
+    <section id="account" class="narrow" hidden>
+      <p class="eyebrow">Your account</p><h1>A place for<br />your progress.</h1>
+      <article class="panel"><h2 id="profile-name"></h2><p id="profile-email"></p><p id="profile-verification"></p><p id="profile-contest"></p></article>
+      <label class="check"><input id="account-updates" type="checkbox" /> Product updates by email. Optional; change your mind anytime.</label>
+      <div class="actions"><button id="sign-out">Sign out</button><button id="delete-account" class="danger">Delete account</button></div>
+      <p><a href="/">Enter the Prompt Challenge</a> · <a href="/coach/privacy">Privacy and data</a> · <a href="https://hermanscience.com" target="_blank" rel="noopener noreferrer">Help</a></p>
+    </section>
+  </main>
+  <dialog id="error-dialog"><h2>Herman Coach</h2><p id="error-message"></p><form method="dialog"><button class="primary">OK</button></form></dialog>
+  <p id="notification" role="status" aria-live="polite"></p>
+  <script src="/coach-client.js" type="module"></script>
+</body></html>

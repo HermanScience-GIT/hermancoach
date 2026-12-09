@@ -1,0 +1,143 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		F76D2E0342CB0C200EA20BEC = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AccountViews.swift"; sourceTree = "<group>"; };
+		1D7FCD8BDBA19E4C2132BE3C = { isa = PBXBuildFile; fileRef = F76D2E0342CB0C200EA20BEC; };
+		B749C0C5F67F801ED35C8ED1 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Brand.swift"; sourceTree = "<group>"; };
+		5C58249ABC22D372BFD0A47B = { isa = PBXBuildFile; fileRef = B749C0C5F67F801ED35C8ED1; };
+		5303FF7945818E06FD996A80 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CoachAPI.swift"; sourceTree = "<group>"; };
+		FD8AFA2A4F2E8E9C6329C2BE = { isa = PBXBuildFile; fileRef = 5303FF7945818E06FD996A80; };
+		B06E2993E3E8C3B63564DBD3 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CoachStore.swift"; sourceTree = "<group>"; };
+		10484FA6C8C6495850696209 = { isa = PBXBuildFile; fileRef = B06E2993E3E8C3B63564DBD3; };
+		27C9533E4256CB508FD6489B = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CoachView.swift"; sourceTree = "<group>"; };
+		4D43F78794BC5179D1B4DE13 = { isa = PBXBuildFile; fileRef = 27C9533E4256CB508FD6489B; };
+		AB05000EC3D3E2C655791777 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GuideView.swift"; sourceTree = "<group>"; };
+		1EBD873AA5759479436F6DD1 = { isa = PBXBuildFile; fileRef = AB05000EC3D3E2C655791777; };
+		B170DCED423D70592CDC82CB = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "HermanCoachApp.swift"; sourceTree = "<group>"; };
+		7BDC0670E581C2BE3CBE2672 = { isa = PBXBuildFile; fileRef = B170DCED423D70592CDC82CB; };
+		65EA397D3688CC06585687E7 = { isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Assets.xcassets"; sourceTree = "<group>"; };
+		AFC4D13D3C5713297BE4A02D = { isa = PBXFileReference; lastKnownFileType = folder; path = "Fonts"; sourceTree = "<group>"; };
+		E1EE525C4CF1281EB9A7C0D1 = { isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "scoring.js"; sourceTree = "<group>"; };
+		80F32B12E7A600C66E23034B = { isa = PBXFileReference; lastKnownFileType = text.xml; path = "PrivacyInfo.xcprivacy"; sourceTree = "<group>"; };
+		96BAF588ED138CBF4E0E9FAF = { isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info.plist"; sourceTree = "<group>"; };
+		F533077732FDE75F7831EE1B = { isa = PBXBuildFile; fileRef = 65EA397D3688CC06585687E7; };
+		334C2CC38C91DC2F6B9B4EC7 = { isa = PBXBuildFile; fileRef = AFC4D13D3C5713297BE4A02D; };
+		B00F5A63388799C64ADD846A = { isa = PBXBuildFile; fileRef = E1EE525C4CF1281EB9A7C0D1; };
+		58305B5EEAAB1C31EA692967 = { isa = PBXBuildFile; fileRef = 80F32B12E7A600C66E23034B; };
+		7D1043473D55BFA90E8530D3 = { isa = PBXFileReference; explicitFileType = wrapper.application; path = HermanCoach.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6C7CCDEB3609F1FAA874E941 = { isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = HermanCoachUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C8E410C79A41FEC4C7336287 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrototypeFlowTests.swift; sourceTree = "<group>"; };
+		CD105291464DBD1C3C07E1CA = { isa = PBXBuildFile; fileRef = C8E410C79A41FEC4C7336287; };
+		3C3B0F03DC089F93B8457928 = { isa = PBXGroup; children = (F76D2E0342CB0C200EA20BEC, B749C0C5F67F801ED35C8ED1, 5303FF7945818E06FD996A80, B06E2993E3E8C3B63564DBD3, 27C9533E4256CB508FD6489B, AB05000EC3D3E2C655791777, B170DCED423D70592CDC82CB, 65EA397D3688CC06585687E7, AFC4D13D3C5713297BE4A02D, E1EE525C4CF1281EB9A7C0D1, 80F32B12E7A600C66E23034B, 96BAF588ED138CBF4E0E9FAF,); path = HermanCoach; sourceTree = "<group>"; };
+		E717C295FF9827DFF805D88B = { isa = PBXGroup; children = (C8E410C79A41FEC4C7336287,); path = HermanCoachUITests; sourceTree = "<group>"; };
+		FBDC4F23F93125BBEEAE800C = { isa = PBXGroup; children = (7D1043473D55BFA90E8530D3, 6C7CCDEB3609F1FAA874E941,); name = Products; sourceTree = "<group>"; };
+		B28B7AF69320201D1CF206EB = { isa = PBXGroup; children = (3C3B0F03DC089F93B8457928, E717C295FF9827DFF805D88B, FBDC4F23F93125BBEEAE800C,); sourceTree = "<group>"; };
+		BCE16DD0260827ECF338C787 = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (1D7FCD8BDBA19E4C2132BE3C, 5C58249ABC22D372BFD0A47B, FD8AFA2A4F2E8E9C6329C2BE, 10484FA6C8C6495850696209, 4D43F78794BC5179D1B4DE13, 1EBD873AA5759479436F6DD1, 7BDC0670E581C2BE3CBE2672,); runOnlyForDeploymentPostprocessing = 0; };
+		7561BFB015D8F536760CB671 = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		0189424A5A60FED329FA868E = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (F533077732FDE75F7831EE1B, 334C2CC38C91DC2F6B9B4EC7, B00F5A63388799C64ADD846A, 58305B5EEAAB1C31EA692967,); runOnlyForDeploymentPostprocessing = 0; };
+		77A03FEE20FE96AD9384861E = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (CD105291464DBD1C3C07E1CA,); runOnlyForDeploymentPostprocessing = 0; };
+		E05DB79C430AA1B0BA487AFC = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		D5C76E148680C094C001AC35 = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		AD58A04C3CA671D4521BF6E5 = { isa = PBXContainerItemProxy; containerPortal = 98F54143AB4E86B28C3AFEE0; proxyType = 1; remoteGlobalIDString = 0E8A3AD980EC179856012B7E; remoteInfo = HermanCoach; };
+		DE58E2B17C19600779694943 = { isa = PBXTargetDependency; target = 0E8A3AD980EC179856012B7E; targetProxy = AD58A04C3CA671D4521BF6E5; };
+		0E8A3AD980EC179856012B7E = { isa = PBXNativeTarget; buildConfigurationList = 976B52545947CA66FD9EF2A4; buildPhases = (BCE16DD0260827ECF338C787, 7561BFB015D8F536760CB671, 0189424A5A60FED329FA868E,); buildRules = (); dependencies = (); name = HermanCoach; productName = HermanCoach; productReference = 7D1043473D55BFA90E8530D3; productType = "com.apple.product-type.application"; };
+		C062A5A4A7F4F37DD90F54CB = { isa = PBXNativeTarget; buildConfigurationList = 19170B56EA5642A46C383F29; buildPhases = (77A03FEE20FE96AD9384861E, E05DB79C430AA1B0BA487AFC, D5C76E148680C094C001AC35,); buildRules = (); dependencies = (DE58E2B17C19600779694943,); name = HermanCoachUITests; productName = HermanCoachUITests; productReference = 6C7CCDEB3609F1FAA874E941; productType = "com.apple.product-type.bundle.ui-testing"; };
+		ED8772ADEC3A6C25161BC957 = { isa = XCBuildConfiguration; name = Debug; buildSettings = {
+        ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES;
+        SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SWIFT_VERSION = 5.0;
+        SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+        ONLY_ACTIVE_ARCH = YES;
+        DEBUG_INFORMATION_FORMAT = "dwarf";
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG";
+        ENABLE_TESTABILITY = YES;
+    }; };
+		4D8F54E7CBAF670D9F6C230D = { isa = XCBuildConfiguration; name = Debug; buildSettings = {
+        CODE_SIGN_STYLE = Automatic; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+        PRODUCT_BUNDLE_IDENTIFIER = com.hermanscience.coach.prototype; PRODUCT_NAME = "$(TARGET_NAME)";
+        MARKETING_VERSION = 0.2.0; CURRENT_PROJECT_VERSION = 2;
+        COACH_API_BASE_URL = "https://hermancoach-staging-staging.up.railway.app";
+        COACH_ENVIRONMENT = staging;
+        COACH_DISPLAY_NAME = "Herman Coach Test";
+        INFOPLIST_FILE = HermanCoach/Info.plist; GENERATE_INFOPLIST_FILE = NO;
+        TARGETED_DEVICE_FAMILY = 1; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+        SUPPORTS_MACCATALYST = NO;
+        LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+    }; };
+		C449802CFC00FE43A29E0F19 = { isa = XCBuildConfiguration; name = Debug; buildSettings = {
+        CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES;
+        PRODUCT_BUNDLE_IDENTIFIER = com.hermanscience.coach.prototype.uitests;
+        PRODUCT_NAME = "$(TARGET_NAME)"; TEST_TARGET_NAME = HermanCoach;
+        TARGETED_DEVICE_FAMILY = 1; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+        LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+    }; };
+		C0CCEA43A49D29C41767CE88 = { isa = XCBuildConfiguration; name = Staging; buildSettings = {
+        ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES;
+        SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SWIFT_VERSION = 5.0;
+        SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+        ONLY_ACTIVE_ARCH = YES;
+        DEBUG_INFORMATION_FORMAT = "dwarf";
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG";
+        ENABLE_TESTABILITY = YES;
+    }; };
+		04B34475327C19A5602CB05F = { isa = XCBuildConfiguration; name = Staging; buildSettings = {
+        CODE_SIGN_STYLE = Automatic; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+        PRODUCT_BUNDLE_IDENTIFIER = com.hermanscience.coach.prototype; PRODUCT_NAME = "$(TARGET_NAME)";
+        MARKETING_VERSION = 0.2.0; CURRENT_PROJECT_VERSION = 2;
+        COACH_API_BASE_URL = "https://hermancoach-staging-staging.up.railway.app";
+        COACH_ENVIRONMENT = staging;
+        COACH_DISPLAY_NAME = "Herman Coach Test";
+        INFOPLIST_FILE = HermanCoach/Info.plist; GENERATE_INFOPLIST_FILE = NO;
+        TARGETED_DEVICE_FAMILY = 1; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+        SUPPORTS_MACCATALYST = NO;
+        LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+    }; };
+		6828B417BB0EB4D8C89144CC = { isa = XCBuildConfiguration; name = Staging; buildSettings = {
+        CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES;
+        PRODUCT_BUNDLE_IDENTIFIER = com.hermanscience.coach.prototype.uitests;
+        PRODUCT_NAME = "$(TARGET_NAME)"; TEST_TARGET_NAME = HermanCoach;
+        TARGETED_DEVICE_FAMILY = 1; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+        LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+    }; };
+		00F209874A1F7309F6DCEAA7 = { isa = XCBuildConfiguration; name = Release; buildSettings = {
+        ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES;
+        SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SWIFT_VERSION = 5.0;
+        SWIFT_OPTIMIZATION_LEVEL = "-O";
+        ONLY_ACTIVE_ARCH = NO;
+        DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+        ENABLE_TESTABILITY = NO;
+    }; };
+		1A6EFC2CD0AF63DD14BE0438 = { isa = XCBuildConfiguration; name = Release; buildSettings = {
+        CODE_SIGN_STYLE = Automatic; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+        PRODUCT_BUNDLE_IDENTIFIER = com.hermanscience.coach; PRODUCT_NAME = "$(TARGET_NAME)";
+        MARKETING_VERSION = 0.2.0; CURRENT_PROJECT_VERSION = 2;
+        COACH_API_BASE_URL = "https://hermancoach.hermanscience.com";
+        COACH_ENVIRONMENT = production;
+        COACH_DISPLAY_NAME = "Herman Coach";
+        INFOPLIST_FILE = HermanCoach/Info.plist; GENERATE_INFOPLIST_FILE = NO;
+        TARGETED_DEVICE_FAMILY = 1; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+        SUPPORTS_MACCATALYST = NO;
+        LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+    }; };
+		C4D458CFDB61996E24F4F16F = { isa = XCBuildConfiguration; name = Release; buildSettings = {
+        CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES;
+        PRODUCT_BUNDLE_IDENTIFIER = com.hermanscience.coach.prototype.uitests;
+        PRODUCT_NAME = "$(TARGET_NAME)"; TEST_TARGET_NAME = HermanCoach;
+        TARGETED_DEVICE_FAMILY = 1; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+        LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+    }; };
+		640DC9EFD529235A8D9E2727 = { isa = XCConfigurationList; buildConfigurations = (ED8772ADEC3A6C25161BC957, C0CCEA43A49D29C41767CE88, 00F209874A1F7309F6DCEAA7,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		976B52545947CA66FD9EF2A4 = { isa = XCConfigurationList; buildConfigurations = (4D8F54E7CBAF670D9F6C230D, 04B34475327C19A5602CB05F, 1A6EFC2CD0AF63DD14BE0438,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		19170B56EA5642A46C383F29 = { isa = XCConfigurationList; buildConfigurations = (C449802CFC00FE43A29E0F19, 6828B417BB0EB4D8C89144CC, C4D458CFDB61996E24F4F16F,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		98F54143AB4E86B28C3AFEE0 = { isa = PBXProject; attributes = { BuildIndependentTargetsInParallel = YES; LastSwiftUpdateCheck = 1600; LastUpgradeCheck = 1600;
+    TargetAttributes = { 0E8A3AD980EC179856012B7E = { CreatedOnToolsVersion = 16.0; }; C062A5A4A7F4F37DD90F54CB = { CreatedOnToolsVersion = 16.0; TestTargetID = 0E8A3AD980EC179856012B7E; }; }; };
+    buildConfigurationList = 640DC9EFD529235A8D9E2727; compatibilityVersion = "Xcode 14.0";
+    developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base,);
+    mainGroup = B28B7AF69320201D1CF206EB; productRefGroup = FBDC4F23F93125BBEEAE800C; projectDirPath = ""; projectRoot = "";
+    targets = (0E8A3AD980EC179856012B7E, C062A5A4A7F4F37DD90F54CB,); };
+	};
+	rootObject = 98F54143AB4E86B28C3AFEE0;
+}

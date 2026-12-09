@@ -96,3 +96,17 @@ export async function sendAdminCodeEmail({ to, code }) {
     text: `Your HermanCoach admin login code is: ${code}`,
   });
 }
+
+export async function sendCustomerCodeEmail({ to, code }) {
+  // Account access must never succeed through the development logging fallback.
+  if (!resendApiKey || !fromAddress) throw new Error("Customer email delivery is not configured.");
+  return sendEmail({
+    to,
+    subject: "Your Herman Coach verification code",
+    html: `<p>Your Herman Coach verification code is:</p>
+      <p style="font-size:28px;font-weight:700;letter-spacing:6px">${escapeHtml(code)}</p>
+      <p>This code expires in 10 minutes and can be used once.</p>
+      <p>If you did not request this code, you can ignore this email.</p>`,
+    text: `Your Herman Coach verification code is: ${code}\n\nThis code expires in 10 minutes and can be used once. If you did not request it, you can ignore this email.`,
+  });
+}
