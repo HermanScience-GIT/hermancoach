@@ -65,3 +65,12 @@ Cloud email delivery and physical-device results are recorded separately after t
 - Device build baseline failed because a certificate SHA was supplied together with automatic signing. Single variable changed: CODE_SIGN_IDENTITY=Apple Development. Expected: Xcode resolves the existing team certificate. Result: Staging device build passed.
 - Installed and independently queried Herman Coach Test 0.2.0 build 2 on Nessus. CQI Now Staging 0.1.0 build 9 and JobFinder 0.1.0 build 1 remain installed. Launch was denied specifically because the phone was locked; physical acceptance remains pending.
 - The installed build uses only the staging HTTPS origin and includes the approved app icon. The original preview data is separate from connected sessions; no prototype sign-in is treated as a verified account.
+
+## Final automated acceptance
+
+- Full native suite after staging configuration: **3 tests passed, zero failures**, 127.274 seconds (`previews/all-integrated-flows.xcresult`); connected registration/synchronization and both preview regression scenarios passed together.
+- Final Node suite after legacy-session revocation protection: **22 passed, zero failures, zero skipped**.
+- Browser UI acceptance against the real local backend: verified signup, all four guided steps, compiled prompt handoff, visible Copied feedback, 100/100 server score, saved history, and remembered signed-in welcome after reload. Closed that temporary test tab afterward.
+- Signed-device bundle verification passed with codesign; packaged Info.plist confirms staging origin/environment, version 0.2.0 build 2 and AppIcon. Profile expires December 16, 2026 at 15:23:06 UTC (10:23:06 a.m. Eastern).
+- Staging public configuration reports the configured live announcement, account API version 1 and staging environment. Production still serves its previous public configuration, has a healthy database, and retains its November 14 deployment with no pending changes.
+- Draft review: https://github.com/HermanScience-GIT/hermancoach/pull/3. Live OTP verification and unlocked-device acceptance remain pending, as explicitly noted in the review.
